@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOGÓN — Reservas</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0D0A07;
+            --ember: #C8541A;
+            --gold: #D4A254;
+            --smoke: #1E1A16;
+            --ash: #4A403A;
+            --warm: #7A6A60;
+            --parchment: #F7F0E6;
+            --linen: #EDE5D8;
+            --cream: #FAF6F0;
+            --white: #FFFFFF;
+            --green: #3A6B45;
+            --green-bg: #E8F5EC;
+            --red: #B83A2A;
+            --red-bg: #FCECEA;
+            --blue: #1A5FA8;
+            --blue-bg: #E6F0FB;
+            --amber: #8A5B00;
+            --amber-bg: #FDF3DC;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--ink);
+            color: var(--parchment);
+            min-height: 100vh;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+        }
+
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&q=80') center/cover;
+            animation: slowzoom 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowzoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.06);
+            }
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(13, 10, 7, 0.5) 0%, transparent 60%),
+                linear-gradient(to top, rgba(13, 10, 7, 0.7) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 64px;
+            background: var(--ink);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 64px;
+        }
+
+        .brand-icon {
+            font-size: 26px;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--parchment);
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--ember);
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 4vw, 60px);
+            line-height: 1.1;
+            color: var(--parchment);
+            margin-bottom: 20px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-desc {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--warm);
+            max-width: 360px;
+            margin-bottom: 48px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 36px;
+            margin-bottom: 48px;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-lbl {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--warm);
+            margin-top: 4px;
+        }
+
+        .scroll-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--warm);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .scroll-btn:hover {
+            color: var(--ember);
+        }
+
+        .scroll-arrow {
+            animation: bounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        /* ── MAIN APP ── */
+        .main {
+            background: var(--cream);
+            color: var(--ink);
+            padding: 80px 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        /* ── TOP TABS ── */
+        .app-tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--linen);
+            margin-bottom: 48px;
+        }
+
+        .app-tab {
+            padding: 14px 32px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--warm);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .app-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--ember);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .app-tab.active {
+            color: var(--ember);
+        }
+
+        .app-tab.active::after {
+            transform: scaleX(1);
+        }
+
+        .tab-icon {
+            font-size: 16px;
+        }
+
+        /* ── STEP INDICATORS ── */
+        .steps {
+            display: flex;
+            gap: 0;
+            margin-bottom: 40px;
+        }
+
+        .step-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--warm);
+            border-bottom: 2px solid var(--linen);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .step-item.active {
+            color: var(--ember);
+            border-bottom-color: var(--ember);
+        }
+
+        .step-item.done {
+            color: var(--green);
+            border-bottom-color: var(--green);
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1.5px solid currentColor;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .step-item.done .step-num::before {
+            content: '✓';
+        }
+
+        .step-item.done .step-n {
+            display: none;
+        }
+
+        /* ── PANELS ── */
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+            animation: fadein 0.35s ease;
+        }
+
+        @keyframes fadein {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── FORM ELEMENTS ── */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--ash);
+            font-weight: 600;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 12px 14px;
+            border: 1.5px solid var(--linen);
+            background: var(--white);
+            color: var(--ink);
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+            border-radius: 2px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            appearance: none;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--ember);
+            box-shadow: 0 0 0 3px rgba(200, 84, 26, 0.1);
+        }
+
+        .select-wrap {
+            position: relative;
+        }
+
+        .select-wrap::after {
+            content: '▾';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--warm);
+            pointer-events: none;
+        }
+
+        /* ── GUESTS ── */
+        .guests-ctrl {
+            display: flex;
+            align-items: stretch;
+            border: 1.5px solid var(--linen);
+            border-radius: 2px;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .guests-btn {
+            width: 48px;
+            border: none;
+            background: none;
+            font-size: 22px;
+            color: var(--ink);
+            cursor: pointer;
+            transition: background 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .guests-btn:hover {
+            background: var(--linen);
+        }
+
+        .guests-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .guests-display {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-left: 1.5px solid var(--linen);
+            border-right: 1.5px solid var(--linen);
+            padding: 8px;
+        }
+
+        .guests-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--ink);
+            line-height: 1;
+        }
+
+        .guests-sub {
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--warm);
+            margin-top: 2px;
+        }
+
+        /* ── TIME SLOTS ── */
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .time-slot {
+            padding: 10px 6px;
+            text-align: center;
+            border: 1.5px solid var(--linen);
+            background: var(--white);
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+            line-height: 1.3;
+        }
+
+        .time-slot:hover:not(.full) {
+            border-color: var(--ember);
+            color: var(--ember);
+        }
+
+        .time-slot.selected {
+            background: var(--ember);
+            border-color: var(--ember);
+            color: var(--white);
+        }
+
+        .time-slot.full {
+            opacity: 0.35;
+            cursor: not-allowed;
+            text-decoration: line-through;
+            font-size: 11px;
+        }
+
+        .time-sub {
+            font-size: 9px;
+            opacity: 0.7;
+        }
+
+        .time-slot.selected .time-sub {
+            opacity: 0.8;
+        }
+
+        /* ── OCCASION ── */
+        .occ-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+        }
+
+        .occ-btn {
+            padding: 12px 8px;
+            text-align: center;
+            border: 1.5px solid var(--linen);
+            background: var(--white);
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--ash);
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .occ-icon {
+            font-size: 20px;
+        }
+
+        .occ-btn:hover {
+            border-color: var(--gold);
+            color: var(--ink);
+        }
+
+        .occ-btn.selected {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: var(--gold);
+        }
+
+        /* ── MAP STEP ── */
+        .map-layout {
+            display: grid;
+            grid-template-columns: 1fr 220px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .map-legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .leg {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--ash);
+        }
+
+        .leg-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .map-box {
+            background: #EDE8E0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        #mapSVG {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* TABLE SVG STYLES */
+        .t-avail .t-bg {
+            fill: var(--white);
+            stroke: #3A6B45;
+            stroke-width: 2;
+        }
+
+        .t-occup .t-bg {
+            fill: #F0E8E0;
+            stroke: #B83A2A;
+            stroke-width: 2;
+        }
+
+        .t-sel .t-bg {
+            fill: #C8541A;
+            stroke: #C8541A;
+            stroke-width: 2;
+        }
+
+        .t-none .t-bg {
+            fill: #E0D8D0;
+            stroke: #B0A8A0;
+            stroke-width: 1.5;
+            opacity: 0.65;
+        }
+
+        .t-chair {
+            fill: #D4C8BC;
+            transition: fill 0.2s;
+        }
+
+        .t-avail .t-chair {
+            fill: #B8D8BC;
+        }
+
+        .t-occup .t-chair {
+            fill: #E0C0BC;
+        }
+
+        .t-sel .t-chair {
+            fill: rgba(255, 255, 255, 0.38);
+        }
+
+        .t-none .t-chair {
+            fill: #CCC4BC;
+            opacity: 0.5;
+        }
+
+        .t-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            font-weight: 700;
+            fill: var(--ink);
+            text-anchor: middle;
+            dominant-baseline: central;
+            pointer-events: none;
+        }
+
+        .t-sel .t-label {
+            fill: #fff;
+        }
+
+        .t-cap {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 8px;
+            fill: var(--warm);
+            text-anchor: middle;
+            pointer-events: none;
+        }
+
+        .t-sel .t-cap {
+            fill: rgba(255, 255, 255, 0.8);
+        }
+
+        .t-circle {
+            transition: all 0.22s;
+            cursor: pointer;
+        }
+
+        .t-circle:hover .t-bg {
+            filter: brightness(1.08);
+        }
+
+        .t-none {
+            cursor: not-allowed;
+        }
+
+        /* SIDE PANEL */
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .no-table-msg {
+            background: var(--linen);
+            border: 2px dashed #C8B8A8;
+            border-radius: 2px;
+            padding: 24px 16px;
+            text-align: center;
+            color: var(--warm);
+            font-size: 13px;
+        }
+
+        .no-table-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .selected-card {
+            background: var(--ink);
+            color: var(--parchment);
+            border-radius: 2px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .sel-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .sel-info {
+            font-size: 12px;
+            color: var(--warm);
+            margin-top: 6px;
+        }
+
+        .sel-feats {
+            font-size: 11px;
+            color: var(--gold);
+            margin-top: 8px;
+        }
+
+        .detail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: var(--linen);
+            border-radius: 2px;
+            font-size: 12px;
+        }
+
+        .detail-key {
+            color: var(--warm);
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .detail-val {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .cap-warn {
+            padding: 10px 12px;
+            background: #FEF3E8;
+            border-left: 3px solid var(--ember);
+            font-size: 11px;
+            color: var(--ash);
+            border-radius: 0 2px 2px 0;
+        }
+
+        .mini-sum {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mini-row {
+            padding: 7px 10px;
+            background: var(--linen);
+            border-radius: 2px;
+            font-size: 12px;
+            color: var(--ash);
+        }
+
+        /* ── CONFIRM STEP ── */
+        .confirm-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .conf-card {
+            background: var(--ink);
+            color: var(--parchment);
+            border-radius: 4px;
+            padding: 32px;
+        }
+
+        .conf-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .conf-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 13px;
+        }
+
+        .conf-row:last-child {
+            border-bottom: none;
+        }
+
+        .conf-key {
+            color: var(--warm);
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .conf-val {
+            color: var(--parchment);
+            font-weight: 500;
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .policy {
+            font-size: 12px;
+            color: var(--warm);
+            line-height: 1.6;
+            padding: 12px;
+            background: var(--linen);
+            border-radius: 2px;
+            border-left: 3px solid var(--gold);
+            margin-bottom: 16px;
+        }
+
+        /* ── BUTTONS ── */
+        .btn-primary {
+            padding: 14px 32px;
+            background: var(--ember);
+            border: none;
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.25s;
+        }
+
+        .btn-primary:hover {
+            background: #A84214;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(200, 84, 26, 0.3);
+        }
+
+        .btn-ghost {
+            padding: 13px 28px;
+            background: none;
+            border: 1.5px solid var(--linen);
+            color: var(--ash);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.2s;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--ash);
+            color: var(--ink);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            align-items: center;
+        }
+
+        .btn-full {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+        }
+
+        /* ── SUCCESS ── */
+        .success-box {
+            max-width: 520px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 48px 0;
+        }
+
+        .success-flame {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: block;
+            animation: flicker 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            from {
+                transform: scale(1) rotate(-2deg);
+            }
+
+            to {
+                transform: scale(1.05) rotate(2deg);
+            }
+        }
+
+        .success-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .success-sub {
+            font-size: 14px;
+            color: var(--warm);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .resv-code {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--ember);
+            letter-spacing: 6px;
+            background: var(--linen);
+            padding: 14px 28px;
+            display: inline-block;
+            border-radius: 2px;
+            margin-bottom: 24px;
+        }
+
+        .success-details {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .suc-detail {
+            background: var(--ink);
+            color: var(--parchment);
+            border-radius: 2px;
+            padding: 10px 18px;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .suc-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--gold);
+            margin-top: 3px;
+        }
+
+        /* ── ADMIN ── */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .stat-box {
+            background: var(--white);
+            border: 1.5px solid var(--linen);
+            border-radius: 2px;
+            padding: 20px;
+        }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--ink);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--warm);
+            margin-top: 6px;
+        }
+
+        .admin-section {
+            margin-bottom: 36px;
+        }
+
+        .admin-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--ink);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ADMIN MAP */
+        .admin-map-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* FILTER PILLS */
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1.5px solid var(--linen);
+            background: var(--white);
+            font-size: 11px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ash);
+            transition: all 0.2s;
+        }
+
+        .filter-pill.active {
+            background: var(--ember);
+            border-color: var(--ember);
+            color: var(--white);
+        }
+
+        /* RESERVATION LIST */
+        .resv-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .resv-card {
+            background: var(--white);
+            border: 1.5px solid var(--linen);
+            border-radius: 2px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            transition: border-color 0.2s;
+        }
+
+        .resv-card:hover {
+            border-color: var(--warm);
+        }
+
+        .resv-code-small {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            color: var(--ember);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .resv-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--ink);
+        }
+
+        .resv-meta {
+            font-size: 12px;
+            color: var(--warm);
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        .resv-right {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .badge-green {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .badge-amber {
+            background: var(--amber-bg);
+            color: var(--amber);
+        }
+
+        .badge-red {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        .badge-blue {
+            background: var(--blue-bg);
+            color: var(--blue);
+        }
+
+        .del-btn {
+            padding: 4px 10px;
+            background: none;
+            border: 1px solid var(--linen);
+            border-radius: 2px;
+            font-size: 11px;
+            color: var(--warm);
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .del-btn:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 40px;
+            color: var(--warm);
+            font-size: 14px;
+            background: var(--linen);
+            border-radius: 2px;
+            border: 2px dashed #C8B8A8;
+        }
+
+        /* SCHEDULE GRID */
+        .sched-grid {
+            display: grid;
+            grid-template-columns: auto repeat(6, 1fr);
+            gap: 2px;
+            font-size: 11px;
+        }
+
+        .sched-header {
+            padding: 8px 6px;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--warm);
+            font-weight: 600;
+        }
+
+        .sched-time-label {
+            padding: 8px 10px;
+            font-size: 11px;
+            color: var(--warm);
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .sched-cell {
+            background: var(--white);
+            border: 1px solid var(--linen);
+            border-radius: 2px;
+            padding: 6px;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            cursor: default;
+        }
+
+        .sched-cell.has-resv {
+            background: var(--green-bg);
+            border-color: var(--green);
+            color: var(--green);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .sched-cell.full-slot {
+            background: var(--red-bg);
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        /* MENU SECTION */
+        .menu-section {
+            padding: 90px 0;
+            background: var(--cream);
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .menu-title {
+            font-size: 48px;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+            color: var(--ink);
+        }
+
+        .menu-sub {
+            color: #7A6A60;
+        }
+
+        .menu-category {
+            margin-bottom: 60px;
+        }
+
+        .menu-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 24px;
+            color: var(--ink);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .dish-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, .08);
+            transition: .25s;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .dish-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .dish-info {
+            padding: 18px;
+        }
+
+        .dish-info h4 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+
+        .dish-info p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .dish-tags,
+        .flavors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .dish-tags span,
+        .flavors span {
+            background: #F5E7D3;
+            color: #8A5B00;
+            padding: 5px 10px;
+            border-radius: 30px;
+            font-size: 11px;
+        }
+
+        .dish-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dish-bottom button {
+            border: none;
+            background: #C8541A;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .dish-bottom button:hover {
+            background: #A84214;
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(60px);
+            background: var(--smoke);
+            color: var(--parchment);
+            padding: 12px 24px;
+            border-radius: 2px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9999;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ADMIN LOCK */
+        .admin-lock {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 58px;
+            height: 58px;
+            border: none;
+            border-radius: 50%;
+            background: #0D0A07;
+            color: #D4A254;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+            z-index: 9999;
+            transition: .25s;
+        }
+
+        .admin-lock:hover {
+            transform: scale(1.08);
+            background: #C8541A;
+            color: #fff;
+        }
+
+        /* MODAL */
+        .admin-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .admin-box {
+            width: 340px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 28px;
+        }
+
+        .admin-box h2 {
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            color: #111;
+        }
+
+        .admin-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .admin-actions button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .admin-actions button:first-child {
+            background: #C8541A;
+            color: white;
+        }
+
+        .close-btn {
+            background: #eee;
+        }
+
+        #adminError {
+            color: #B83A2A;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 60px 32px;
+                min-height: 100vh;
+            }
+
+            .container {
+                padding: 0 24px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .time-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .occ-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .map-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .confirm-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .admin-map-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ HERO ══ -->
+    <div class="hero">
+        <div class="hero-image"></div>
+        <div class="hero-content">
+            <div class="brand">
+                <div class="brand-icon">🔥</div>
+                <div class="brand-name">Fogón</div>
+            </div>
+            <div class="eyebrow">Restaurante de Alta Cocina</div>
+            <h1 class="hero-title">Reserva tu<br><em>mesa perfecta</em></h1>
+            <p class="hero-desc">Elige fecha, hora, número de personas y selecciona tu mesa directamente en el plano del
+                restaurante.</p>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num">18</div>
+                    <div class="stat-lbl">Mesas</div>
+                </div>
+                <div>
+                    <div class="stat-num">★4.9</div>
+                    <div class="stat-lbl">Rating</div>
+                </div>
+                <div>
+                    <div class="stat-num">12</div>
+                    <div class="stat-lbl">Años</div>
+                </div>
+            </div>
+            <button class="scroll-btn" onclick="document.getElementById('main').scrollIntoView({behavior:'smooth'})">
+                <span class="scroll-arrow">↓</span> Reservar ahora
+            </button>
+        </div>
+    </div>
+
+    <!-- ══ MAIN APP ══ -->
+    <div class="main" id="main">
+        <div class="container">
+
+            <div class="app-tabs">
+                <button class="app-tab active" id="tabRes">
+                    <span class="tab-icon">🍽️</span> Reservar Mesa
+                </button>
+            </div>
+
+            <!-- ══════════ RESERVAR ══════════ -->
+            <div id="paneRes">
+
+                <!-- Steps -->
+                <div class="steps">
+                    <div class="step-item active" id="stp1">
+                        <div class="step-num"><span class="step-n">1</span></div> Detalles
+                    </div>
+                    <div class="step-item" id="stp2">
+                        <div class="step-num"><span class="step-n">2</span></div> Elige Mesa
+                    </div>
+                    <div class="step-item" id="stp3">
+                        <div class="step-num"><span class="step-n">3</span></div> Confirmar
+                    </div>
+                </div>
+
+                <!-- ═ PASO 1 ═ -->
+                <div class="panel active" id="paso1">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Fecha</label>
+                            <input type="date" class="form-input" id="resDate">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Número de personas</label>
+                            <div class="guests-ctrl">
+                                <button class="guests-btn" onclick="chgGuests(-1)" id="btnM">−</button>
+                                <div class="guests-display">
+                                    <div class="guests-num" id="gNum">2</div>
+                                    <div class="guests-sub">personas</div>
+                                </div>
+                                <button class="guests-btn" onclick="chgGuests(1)" id="btnP">+</button>
+                            </div>
+                        </div>
+                        <div class="form-group full">
+                            <label class="form-label">Horario disponible</label>
+                            <div class="time-grid" id="timeGrid"></div>
+                        </div>
+                        <div class="form-group full">
+                            <label class="form-label">Ocasión especial (opcional)</label>
+                            <div class="occ-grid" id="occGrid">
+                                <button class="occ-btn" onclick="selOcc('',this)"><span
+                                        class="occ-icon">🍽️</span>Ninguna</button>
+                                <button class="occ-btn" onclick="selOcc('Cumpleaños',this)"><span
+                                        class="occ-icon">🎂</span>Cumpleaños</button>
+                                <button class="occ-btn" onclick="selOcc('Aniversario',this)"><span
+                                        class="occ-icon">💑</span>Aniversario</button>
+                                <button class="occ-btn" onclick="selOcc('Negocios',this)"><span
+                                        class="occ-icon">💼</span>Negocios</button>
+                                <button class="occ-btn" onclick="selOcc('Romántico',this)"><span
+                                        class="occ-icon">🌹</span>Romántico</button>
+                                <button class="occ-btn" onclick="selOcc('Especial',this)"><span
+                                        class="occ-icon">✨</span>Otro</button>
+                            </div>
+                        </div>
+                        <div class="form-group full">
+                            <label class="form-label">Peticiones especiales</label>
+                            <textarea class="form-textarea form-input" id="special" rows="2"
+                                placeholder="Alergias, decoración, silla para bebé…"></textarea>
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn-primary" onclick="next1()">Elegir Mesa →</button>
+                    </div>
+                </div>
+
+                <!-- ═ PASO 2: MAPA ═ -->
+                <div class="panel" id="paso2">
+                    <div class="map-legend">
+                        <div class="leg">
+                            <div class="leg-dot" style="background:#3A6B45"></div>Disponible
+                        </div>
+                        <div class="leg">
+                            <div class="leg-dot" style="background:#B83A2A"></div>Ocupada
+                        </div>
+                        <div class="leg">
+                            <div class="leg-dot" style="background:#C8541A"></div>Tu selección
+                        </div>
+                        <div class="leg">
+                            <div class="leg-dot" style="background:#888"></div>No disponible
+                        </div>
+                    </div>
+                    <div class="map-layout">
+                        <div>
+                            <div class="map-box">
+                                <svg id="mapSVG" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="8" y="8" width="584" height="464" rx="6" fill="#EDE8E0" stroke="#C8B8A8"
+                                        stroke-width="1.5" />
+                                    <rect x="20" y="20" width="160" height="60" rx="4" fill="#8A6A50" />
+                                    <text x="100" y="40" font-family="DM Sans,sans-serif" font-size="9" fill="#F7F0E6"
+                                        text-anchor="middle" letter-spacing="3">BAR</text>
+                                    <rect x="26" y="50" width="148" height="7" rx="2" fill="#7A5A40" />
+                                    <circle cx="50" cy="92" r="9" fill="#A08070" opacity=".8" />
+                                    <circle cx="78" cy="92" r="9" fill="#A08070" opacity=".8" />
+                                    <circle cx="106" cy="92" r="9" fill="#A08070" opacity=".8" />
+                                    <circle cx="134" cy="92" r="9" fill="#A08070" opacity=".8" />
+                                    <circle cx="162" cy="92" r="9" fill="#A08070" opacity=".8" />
+                                    <rect x="256" y="8" width="88" height="10" rx="2" fill="#B8D4E8" stroke="#8AACCF"
+                                        stroke-width="1" />
+                                    <text x="300" y="7" font-family="DM Sans,sans-serif" font-size="8" fill="#6A9CC0"
+                                        text-anchor="middle">ENTRADA</text>
+                                    <rect x="8" y="120" width="8" height="46" rx="1" fill="#B8D4E8" stroke="#8AACCF"
+                                        stroke-width=".8" />
+                                    <rect x="8" y="190" width="8" height="46" rx="1" fill="#B8D4E8" stroke="#8AACCF"
+                                        stroke-width=".8" />
+                                    <rect x="8" y="270" width="8" height="46" rx="1" fill="#B8D4E8" stroke="#8AACCF"
+                                        stroke-width=".8" />
+                                    <rect x="8" y="360" width="8" height="46" rx="1" fill="#B8D4E8" stroke="#8AACCF"
+                                        stroke-width=".8" />
+                                    <rect x="584" y="120" width="8" height="46" rx="1" fill="#B8D4E8" stroke="#8AACCF"
+                                        stroke-width=".8" />
+                                    <rect x="584" y="220" width="8" height="46" rx="1" fill="#B8D4E8" stroke="#8AACCF"
+                                        stroke-width=".8" />
+                                    <rect x="584" y="340" width="8" height="46" rx="1" fill="#B8D4E8" stroke="#8AACCF"
+                                        stroke-width=".8" />
+                                    <line x1="205" y1="105" x2="205" y2="468" stroke="#C8B0A0" stroke-width="1.2"
+                                        stroke-dasharray="7,5" />
+                                    <line x1="405" y1="105" x2="405" y2="468" stroke="#C8B0A0" stroke-width="1.2"
+                                        stroke-dasharray="7,5" />
+                                    <text x="102" y="112" font-family="DM Sans,sans-serif" font-size="9" fill="#9A8A80"
+                                        text-anchor="middle" font-style="italic">Zona Bar</text>
+                                    <text x="305" y="112" font-family="DM Sans,sans-serif" font-size="9" fill="#9A8A80"
+                                        text-anchor="middle" font-style="italic">Salón Principal</text>
+                                    <text x="496" y="112" font-family="DM Sans,sans-serif" font-size="9" fill="#9A8A80"
+                                        text-anchor="middle" font-style="italic">Terraza Interior</text>
+                                    <text x="200" y="462" font-size="16" text-anchor="middle">🌿</text>
+                                    <text x="410" y="462" font-size="16" text-anchor="middle">🌿</text>
+                                    <text x="590" y="115" font-size="14">🪴</text>
+                                    <g id="tablesG"></g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="side-panel">
+                            <div>
+                                <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--warm);margin-bottom:8px">
+                                    Mesa seleccionada</div>
+                                <div id="tableCard">
+                                    <div class="no-table-msg">
+                                        <div class="no-table-icon">📍</div>
+                                        Haz clic en una mesa disponible
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="tableDetails" style="display:none">
+                                <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--warm);margin-bottom:8px">
+                                    Detalles</div>
+                                <div class="detail-list" id="detailList"></div>
+                            </div>
+                            <div id="capWarn" style="display:none;"></div>
+                            <div>
+                                <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--warm);margin-bottom:8px">
+                                    Tu reserva</div>
+                                <div class="mini-sum" id="miniSum"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn-primary" onclick="next2()">Continuar →</button>
+                        <button class="btn-ghost" onclick="goStep(1)">← Atrás</button>
+                    </div>
+                </div>
+
+                <!-- ═ PASO 3: CONFIRMAR ═ -->
+                <div class="panel" id="paso3">
+                    <div class="confirm-layout">
+                        <div class="conf-card">
+                            <div class="conf-title">Resumen de Reserva</div>
+                            <div id="confirmRows"></div>
+                            <div class="conf-row">
+                                <span class="conf-key">Platos elegidos</span>
+                                <span class="conf-val" id="selectedFood">Sin selección</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-group" style="margin-bottom:16px">
+                                <label class="form-label">Nombre completo</label>
+                                <input class="form-input" id="gName" type="text" placeholder="María García">
+                            </div>
+                            <div class="form-group" style="margin-bottom:16px">
+                                <label class="form-label">Teléfono</label>
+                                <input class="form-input" id="gPhone" type="tel" placeholder="+57 300 000 0000">
+                            </div>
+                            <div class="form-group" style="margin-bottom:16px">
+                                <label class="form-label">Email</label>
+                                <input class="form-input" id="gEmail" type="email" placeholder="maria@email.com">
+                            </div>
+                            <div class="policy">
+                                🔔 <strong>Política:</strong> La mesa se libera 30 min después de tu hora. Cancelaciones
+                                gratuitas con 24h de anticipación.
+                            </div>
+                            <button class="btn-primary btn-full" onclick="confirmResv()"
+                                style="display:block;width:100%;margin-bottom:10px">🔥 Confirmar Reserva</button>
+                            <button class="btn-ghost btn-full" onclick="goStep(2)"
+                                style="display:block;width:100%;text-align:center">← Cambiar mesa</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═ ÉXITO ═ -->
+                <div class="panel" id="pasoOk">
+                    <div class="success-box">
+                        <span class="success-flame">🔥</span>
+                        <h2 class="success-title">¡Reserva Confirmada!</h2>
+                        <p class="success-sub">Tu mesa en <strong>Fogón</strong> está reservada.<br>Muestra este código
+                            al llegar.</p>
+                        <div class="resv-code" id="resvCode"></div>
+                        <div class="success-details" id="succDetails"></div>
+                        <button class="btn-ghost" onclick="resetAll()">Hacer otra reserva</button>
+                    </div>
+                </div>
+
+            </div><!-- /paneRes -->
+
+        </div>
+    </div>
+
+    <!-- ══ ADMIN VIEW (pantalla completa) ══ -->
+    <div id="adminView" style="display:none; position:fixed; inset:0; z-index:9000; background:var(--cream); overflow-y:auto;">
+
+        <!-- Header del admin -->
+        <div style="background:var(--ink); padding:0 48px; display:flex; align-items:center; justify-content:space-between; height:70px; position:sticky; top:0; z-index:10; box-shadow:0 2px 16px rgba(0,0,0,.4);">
+            <div style="display:flex; align-items:center; gap:14px;">
+                <span style="font-size:22px;">🔥</span>
+                <span style="font-family:'Playfair Display',serif; font-size:18px; letter-spacing:6px; text-transform:uppercase; color:var(--parchment);">Fogón</span>
+                <span style="width:1px; height:24px; background:rgba(255,255,255,.15); margin:0 6px;"></span>
+                <span style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:600;">Panel de Administrador</span>
+            </div>
+            <button onclick="cerrarAdmin()" style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15); color:var(--parchment); padding:9px 18px; border-radius:2px; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; transition:.2s;" onmouseover="this.style.background='rgba(200,84,26,.3)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">
+                🔓 Cerrar sesión
+            </button>
+        </div>
+
+        <!-- Contenido admin -->
+        <div style="max-width:960px; margin:0 auto; padding:48px 48px 80px;">
+
+            <div id="paneAdm">
+
+                <div class="admin-stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="aTotal">0</div>
+                        <div class="stat-label">Total reservas</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="aHoy">0</div>
+                        <div class="stat-label">Hoy</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="aPersonas">0</div>
+                        <div class="stat-label">Personas hoy</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="aMesas">0</div>
+                        <div class="stat-label">Mesas ocupadas</div>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <div class="admin-section-title">📍 Ocupación actual</div>
+                    <div class="admin-map-layout">
+                        <div class="map-box">
+                            <svg id="mapAdm" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg"
+                                style="width:100%;height:auto;display:block">
+                                <rect x="8" y="8" width="584" height="464" rx="6" fill="#EDE8E0" stroke="#C8B8A8" stroke-width="1.5" />
+                                <rect x="20" y="20" width="160" height="60" rx="4" fill="#8A6A50" />
+                                <text x="100" y="40" font-family="DM Sans,sans-serif" font-size="9" fill="#F7F0E6" text-anchor="middle" letter-spacing="3">BAR</text>
+                                <rect x="26" y="50" width="148" height="7" rx="2" fill="#7A5A40" />
+                                <circle cx="50" cy="92" r="9" fill="#A08070" opacity=".8" />
+                                <circle cx="78" cy="92" r="9" fill="#A08070" opacity=".8" />
+                                <circle cx="106" cy="92" r="9" fill="#A08070" opacity=".8" />
+                                <circle cx="134" cy="92" r="9" fill="#A08070" opacity=".8" />
+                                <circle cx="162" cy="92" r="9" fill="#A08070" opacity=".8" />
+                                <line x1="205" y1="105" x2="205" y2="468" stroke="#C8B0A0" stroke-width="1.2" stroke-dasharray="7,5" />
+                                <line x1="405" y1="105" x2="405" y2="468" stroke="#C8B0A0" stroke-width="1.2" stroke-dasharray="7,5" />
+                                <text x="102" y="112" font-family="DM Sans,sans-serif" font-size="9" fill="#9A8A80" text-anchor="middle" font-style="italic">Zona Bar</text>
+                                <text x="305" y="112" font-family="DM Sans,sans-serif" font-size="9" fill="#9A8A80" text-anchor="middle" font-style="italic">Salón Principal</text>
+                                <text x="496" y="112" font-family="DM Sans,sans-serif" font-size="9" fill="#9A8A80" text-anchor="middle" font-style="italic">Terraza Interior</text>
+                                <text x="200" y="462" font-size="16" text-anchor="middle">🌿</text>
+                                <text x="410" y="462" font-size="16" text-anchor="middle">🌿</text>
+                                <g id="admTablesG"></g>
+                            </svg>
+                        </div>
+                        <div>
+                            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--warm);margin-bottom:12px">Leyenda</div>
+                            <div class="map-legend" style="flex-direction:column;gap:10px">
+                                <div class="leg"><div class="leg-dot" style="background:#3A6B45"></div>Disponible</div>
+                                <div class="leg"><div class="leg-dot" style="background:#B83A2A"></div>Ocupada / Reservada</div>
+                                <div class="leg"><div class="leg-dot" style="background:#888"></div>No disponible</div>
+                            </div>
+                            <div style="margin-top:20px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--warm);margin-bottom:10px">Resumen mesas</div>
+                            <div id="admMapSummary" style="display:flex;flex-direction:column;gap:6px"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <div class="admin-section-title">⏰ Horarios de hoy</div>
+                    <div id="scheduleGrid" style="overflow-x:auto"></div>
+                </div>
+
+                <div class="admin-section">
+                    <div class="admin-section-title">📋 Reservas</div>
+                    <div class="filter-row">
+                        <button class="filter-pill active" onclick="filterResv('all',this)">Todas</button>
+                        <button class="filter-pill" onclick="filterResv('hoy',this)">Hoy</button>
+                        <button class="filter-pill" onclick="filterResv('manana',this)">Mañana</button>
+                        <button class="filter-pill" onclick="filterResv('cumple',this)">Cumpleaños 🎂</button>
+                        <button class="filter-pill" onclick="filterResv('aniversario',this)">Aniversario 💑</button>
+                    </div>
+                    <div class="resv-list" id="resvList"></div>
+                </div>
+
+            </div><!-- /paneAdm -->
+
+        </div>
+    </div><!-- /adminView -->
+
+    <!-- MENÚ SECTION -->
+    <div class="menu-section">
+        <div class="container">
+            <div class="menu-header">
+                <div class="eyebrow">Experiencia Gastronómica</div>
+                <h2 class="menu-title">Nuestro Menú</h2>
+                <p class="menu-sub">Elige tus platos antes de llegar y ahorra tiempo.</p>
+            </div>
+
+            <div class="menu-category">
+                <h3>🥗 Entradas</h3>
+                <div class="menu-grid">
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200" alt="">
+                        <div class="dish-info">
+                            <h4>Carpaccio Premium</h4>
+                            <p>Láminas finas de res con parmesano.</p>
+                            <div class="dish-tags"><span>Res</span><span>Queso</span></div>
+                            <div class="dish-bottom"><strong>$38.000</strong><button onclick="addDish('Carpaccio Premium')">Agregar</button></div>
+                        </div>
+                    </div>
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1200" alt="">
+                        <div class="dish-info">
+                            <h4>Bruschettas</h4>
+                            <p>Pan artesanal, tomate y aceite de oliva.</p>
+                            <div class="dish-tags"><span>Vegetariano</span></div>
+                            <div class="dish-bottom"><strong>$26.000</strong><button onclick="addDish('Bruschettas')">Agregar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>🥩 Carnes & Sabores</h3>
+                <div class="menu-grid">
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=1200" alt="">
+                        <div class="dish-info">
+                            <h4>Ribeye Angus</h4>
+                            <p>350g madurado con mantequilla y romero.</p>
+                            <div class="dish-tags"><span>Angus</span><span>Premium</span><span>Parrilla</span></div>
+                            <div class="flavors"><small>Sabores:</small><span>Pimienta</span><span>BBQ</span><span>Ajo</span></div>
+                            <div class="dish-bottom"><strong>$95.000</strong><button onclick="addDish('Ribeye Angus')">Agregar</button></div>
+                        </div>
+                    </div>
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1200" alt="">
+                        <div class="dish-info">
+                            <h4>Tomahawk</h4>
+                            <p>Corte especial para compartir.</p>
+                            <div class="dish-tags"><span>Especial</span><span>Grande</span></div>
+                            <div class="flavors"><small>Salsas:</small><span>Chimichurri</span><span>Whisky</span><span>Mostaza</span></div>
+                            <div class="dish-bottom"><strong>$180.000</strong><button onclick="addDish('Tomahawk')">Agregar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>🍷 Bebidas</h3>
+                <div class="menu-grid">
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1200" alt="">
+                        <div class="dish-info">
+                            <h4>Vino Reserva</h4>
+                            <p>Botella Cabernet Sauvignon.</p>
+                            <div class="dish-bottom"><strong>$120.000</strong><button onclick="addDish('Vino Reserva')">Agregar</button></div>
+                        </div>
+                    </div>
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?q=80&w=1200" alt="">
+                        <div class="dish-info">
+                            <h4>Cóctel Fogón</h4>
+                            <p>Maracuyá, ron añejo y cítricos.</p>
+                            <div class="dish-bottom"><strong>$28.000</strong><button onclick="addDish('Cóctel Fogón')">Agregar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>🍰 Postres</h3>
+                <div class="menu-grid">
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200" alt="">
+                        <div class="dish-info">
+                            <h4>Cheesecake Frutos Rojos</h4>
+                            <p>Cremoso y artesanal.</p>
+                            <div class="dish-bottom"><strong>$22.000</strong><button onclick="addDish('Cheesecake')">Agregar</button></div>
+                        </div>
+                    </div>
+                    <div class="dish-card">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200" alt="">
+                        <div class="dish-info">
+                            <h4>Volcán de Chocolate</h4>
+                            <p>Con helado de vainilla.</p>
+                            <div class="dish-bottom"><strong>$26.000</strong><button onclick="addDish('Volcán de Chocolate')">Agregar</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span id="tIcon">ℹ️</span>
+        <span id="tMsg"></span>
+    </div>
+
+    <!-- BOTÓN ADMIN FLOTANTE -->
+    <button class="admin-lock" onclick="openAdminLogin()">🔒</button>
+
+    <!-- MODAL LOGIN ADMIN -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-box">
+            <h2>Acceso Administración</h2>
+            <input type="text" id="adminUser" placeholder="Usuario">
+            <input type="password" id="adminPass" placeholder="Contraseña">
+            <div class="admin-actions">
+                <button onclick="loginAdmin()">Ingresar</button>
+                <button class="close-btn" onclick="closeAdminLogin()">Cancelar</button>
+            </div>
+            <div id="adminError"></div>
+        </div>
+    </div>
+
+    <script>
+        /* ═══════════════════════════════
+           DATOS BASE
+        ═══════════════════════════════ */
+        const TABLES_ORIG = [
+            { id: 1, x: 90, y: 155, r: 28, cap: 2, zone: 'bar', status: 'available', view: 'Frente al bar', features: ['Íntima', 'Bar cerca'] },
+            { id: 2, x: 90, y: 225, r: 28, cap: 2, zone: 'bar', status: 'occupied', view: 'Frente al bar', features: ['Íntima', 'Acogedora'] },
+            { id: 3, x: 90, y: 305, r: 30, cap: 4, zone: 'bar', status: 'available', view: 'Lateral', features: ['4 personas', 'Tranquila'] },
+            { id: 4, x: 90, y: 395, r: 34, cap: 6, zone: 'bar', status: 'available', view: 'Ventana lateral', features: ['Grupal', 'Con ventana'] },
+            { id: 5, x: 160, y: 195, r: 26, cap: 2, zone: 'bar', status: 'unavailable', view: 'Zona bar', features: ['Pareja'] },
+            { id: 6, x: 162, y: 340, r: 30, cap: 4, zone: 'bar', status: 'available', view: 'Centro bar', features: ['Familiar', 'Amplia'] },
+            { id: 7, x: 260, y: 160, r: 28, cap: 2, zone: 'salon', status: 'available', view: 'Salón central', features: ['Romántica', 'Privada'] },
+            { id: 8, x: 345, y: 160, r: 30, cap: 4, zone: 'salon', status: 'occupied', view: 'Salón central', features: ['Familiar'] },
+            { id: 9, x: 260, y: 260, r: 36, cap: 6, zone: 'salon', status: 'available', view: 'Centro salón', features: ['Grupal', 'Especial'] },
+            { id: 10, x: 360, y: 265, r: 30, cap: 4, zone: 'salon', status: 'available', view: 'Centro salón', features: ['Familiar', 'Luminosa'] },
+            { id: 11, x: 270, y: 365, r: 26, cap: 2, zone: 'salon', status: 'available', view: 'Fondo salón', features: ['Íntima', 'Tranquila'] },
+            { id: 12, x: 360, y: 370, r: 34, cap: 6, zone: 'salon', status: 'occupied', view: 'Fondo salón', features: ['Eventos pequeños'] },
+            { id: 13, x: 305, y: 440, r: 38, cap: 8, zone: 'salon', status: 'available', view: 'Mesa principal', features: ['VIP', 'Cumpleaños', 'Grande'] },
+            { id: 14, x: 460, y: 155, r: 28, cap: 2, zone: 'terrace', status: 'available', view: 'Terraza-ventana', features: ['Íntima', 'Vista'] },
+            { id: 15, x: 548, y: 155, r: 28, cap: 2, zone: 'terrace', status: 'occupied', view: 'Ventana grande', features: ['Romántica', 'Vista'] },
+            { id: 16, x: 458, y: 260, r: 34, cap: 4, zone: 'terrace', status: 'available', view: 'Terraza interior', features: ['Aireada', 'Familiar'] },
+            { id: 17, x: 548, y: 270, r: 36, cap: 6, zone: 'terrace', status: 'available', view: 'Rincón terraza', features: ['Grupal', 'Especial'] },
+            { id: 18, x: 502, y: 400, r: 42, cap: 10, zone: 'terrace', status: 'available', view: 'Gran terraza', features: ['Eventos', '10 personas'] },
+        ];
+
+        const SLOTS = [
+            { t: '12:00', lbl: 'Mediodía', avail: true },
+            { t: '12:30', lbl: '', avail: true },
+            { t: '13:00', lbl: 'Almuerzo', avail: true },
+            { t: '13:30', lbl: '', avail: true },
+            { t: '14:00', lbl: '', avail: true },
+            { t: '14:30', lbl: 'Tarde', avail: true },
+            { t: '19:00', lbl: 'Cena', avail: true },
+            { t: '19:30', lbl: '', avail: true },
+            { t: '20:00', lbl: '', avail: true },
+            { t: '20:30', lbl: 'Noche', avail: true },
+            { t: '21:00', lbl: '', avail: true },
+            { t: '21:30', lbl: '', avail: true },
+            { t: '22:00', lbl: '', avail: true },
+            { t: '22:30', lbl: '', avail: true },
+            { t: '23:00', lbl: 'Última', avail: true },
+        ];
+
+        const ZONE_NAMES = { bar: 'Zona Bar', salon: 'Salón Principal', terrace: 'Terraza Interior' };
+
+        /* ═══════════════════════════════
+           ESTADO
+        ═══════════════════════════════ */
+        let S = {
+            step: 1,
+            guests: 2,
+            date: '',
+            time: '',
+            occasion: '',
+            special: '',
+            tableId: null,
+            tables: JSON.parse(JSON.stringify(TABLES_ORIG)),
+        };
+
+        let resvFilter = 'all';
+        let selectedDishes = [];
+
+        /* ═══════════════════════════════
+           INIT
+        ═══════════════════════════════ */
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const inp = document.getElementById('resDate');
+            inp.min = today;
+            inp.value = today;
+            S.date = today;
+            inp.addEventListener('change', e => { S.date = e.target.value; });
+            renderSlots();
+            renderMap('tablesG', 'mapSVG', true);
+            updGuests();
+        });
+
+        /* ═══════════════════════════════
+           TABS
+        ═══════════════════════════════ */
+        function switchTab(tab) {
+            if (tab === 'adm') {
+                // Mostrar vista admin de pantalla completa
+                document.getElementById('adminView').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                refreshAdmin();
+            } else {
+                cerrarAdmin();
+            }
+        }
+
+        function cerrarAdmin() {
+            document.getElementById('adminView').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        /* ═══════════════════════════════
+           GUESTS
+        ═══════════════════════════════ */
+        function chgGuests(d) {
+            S.guests = Math.max(1, Math.min(12, S.guests + d));
+            updGuests();
+            if (S.tableId) checkCap();
+        }
+
+        function updGuests() {
+            document.getElementById('gNum').textContent = S.guests;
+            document.getElementById('btnM').disabled = S.guests <= 1;
+            document.getElementById('btnP').disabled = S.guests >= 12;
+        }
+
+        /* ═══════════════════════════════
+           TIME SLOTS
+        ═══════════════════════════════ */
+        function renderSlots() {
+            document.getElementById('timeGrid').innerHTML = SLOTS.map(s => `
+                <div class="time-slot ${!s.avail ? 'full' : ''} ${S.time === s.t ? 'selected' : ''}"
+                     onclick="${s.avail ? `pickSlot('${s.t}',this)` : ''}">
+                    ${s.t}
+                    ${s.lbl ? `<div class="time-sub">${s.lbl}</div>` : ''}
+                    ${!s.avail ? `<div class="time-sub">Lleno</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function pickSlot(t, el) {
+            S.time = t;
+            document.querySelectorAll('.time-slot').forEach(x => x.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        /* ═══════════════════════════════
+           OCCASION
+        ═══════════════════════════════ */
+        function selOcc(v, el) {
+            S.occasion = v;
+            document.querySelectorAll('.occ-btn').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        /* ═══════════════════════════════
+           MAP SVG
+        ═══════════════════════════════ */
+        function chairs(t) {
+            const n = Math.min(t.cap, 8);
+            const out = [];
+            const dist = t.r + 11;
+            for (let i = 0; i < n; i++) {
+                const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+                out.push(`<circle class="t-chair" cx="${(t.x + Math.cos(a) * dist).toFixed(1)}" cy="${(t.y + Math.sin(a) * dist).toFixed(1)}" r="7"/>`);
+            }
+            return out.join('');
+        }
+
+        function tableSVG(t, interactive) {
+            const sel = S.tableId === t.id;
+            const cls = sel ? 't-sel' :
+                t.status === 'available' ? 't-avail' :
+                    t.status === 'occupied' ? 't-occup' : 't-none';
+            const clickable = t.status === 'available' || sel;
+            const onclick = interactive && clickable ? `onclick="selTable(${t.id})"` : '';
+            const cur = clickable ? 'pointer' : 'not-allowed';
+            return `
+                <g class="t-circle ${cls}" ${onclick} style="cursor:${cur}">
+                    ${chairs(t)}
+                    <circle class="t-bg" cx="${t.x}" cy="${t.y}" r="${t.r}"/>
+                    <text class="t-label" x="${t.x}" y="${t.y - 5}">${t.id}</text>
+                    <text class="t-cap" x="${t.x}" y="${t.y + 9}">${t.cap}p</text>
+                </g>
+            `;
+        }
+
+        function renderMap(gId, svgId, interactive) {
+            const g = document.getElementById(gId);
+            if (g) g.innerHTML = S.tables.map(t => tableSVG(t, interactive)).join('');
+        }
+
+        function selTable(id) {
+            const t = S.tables.find(x => x.id === id);
+            if (!t || (t.status !== 'available' && S.tableId !== id)) return;
+            S.tableId = S.tableId === id ? null : id;
+            renderMap('tablesG', 'mapSVG', true);
+            updPanel();
+        }
+
+        function updPanel() {
+            const card = document.getElementById('tableCard');
+            const details = document.getElementById('tableDetails');
+            const warn = document.getElementById('capWarn');
+            const mini = document.getElementById('miniSum');
+
+            if (!S.tableId) {
+                card.innerHTML = `<div class="no-table-msg"><div class="no-table-icon">📍</div>Haz clic en una mesa disponible</div>`;
+                details.style.display = 'none';
+                warn.style.display = 'none';
+                mini.innerHTML = '';
+                return;
+            }
+
+            const t = S.tables.find(x => x.id === S.tableId);
+            card.innerHTML = `
+                <div class="selected-card">
+                    <div class="sel-num">${t.id}</div>
+                    <div class="sel-info">Mesa ${t.id} · ${t.cap} personas</div>
+                    <div class="sel-feats">${t.features.join(' · ')}</div>
+                </div>
+            `;
+
+            document.getElementById('detailList').innerHTML = [
+                ['Mesa', `Mesa ${t.id}`],
+                ['Zona', ZONE_NAMES[t.zone]],
+                ['Capacidad', `${t.cap} personas`],
+                ['Vista', t.view],
+            ].map(([k, v]) => `<div class="detail-row"><span class="detail-key">${k}</span><span class="detail-val">${v}</span></div>`).join('');
+            details.style.display = '';
+            checkCap();
+
+            mini.innerHTML = [
+                S.date ? `<div class="mini-row">📅 ${fmtDate(S.date)}</div>` : '',
+                S.time ? `<div class="mini-row">⏰ ${S.time} hrs</div>` : '',
+                `<div class="mini-row">👥 ${S.guests} persona${S.guests > 1 ? 's' : ''}</div>`,
+                `<div class="mini-row">🪑 Mesa ${t.id} · ${ZONE_NAMES[t.zone]}</div>`,
+            ].join('');
+        }
+
+        function checkCap() {
+            const warn = document.getElementById('capWarn');
+            if (!S.tableId) return;
+            const t = S.tables.find(x => x.id === S.tableId);
+            if (S.guests > t.cap) {
+                warn.className = 'cap-warn';
+                warn.style.display = '';
+                warn.innerHTML = `⚠️ Esta mesa tiene capacidad para <strong>${t.cap} personas</strong>. Tu grupo de <strong>${S.guests}</strong> no cabe.`;
+            } else if (S.guests < t.cap / 2 && t.cap >= 6) {
+                warn.className = 'cap-warn';
+                warn.style.cssText = 'display:;padding:10px 12px;background:#FDF3DC;border-left:3px solid #EF9F27;font-size:11px;color:#8A5B00;border-radius:0 2px 2px 0;';
+                warn.innerHTML = `💡 Mesa grande (${t.cap}p) para ${S.guests} persona${S.guests > 1 ? 's' : ''}. Considera una mesa menor.`;
+            } else {
+                warn.style.display = 'none';
+            }
+        }
+
+        /* ═══════════════════════════════
+           NAVIGATION
+        ═══════════════════════════════ */
+        function goStep(n) {
+            S.step = n;
+            ['paso1', 'paso2', 'paso3', 'pasoOk'].forEach((id, i) => {
+                document.getElementById(id).classList.toggle('active', i === n - 1);
+            });
+            ['stp1', 'stp2', 'stp3'].forEach((id, i) => {
+                const el = document.getElementById(id);
+                el.classList.remove('active', 'done');
+                if (i === n - 1) el.classList.add('active');
+                else if (i < n - 1) el.classList.add('done');
+            });
+            if (n === 2) updPanel();
+            if (n === 3) renderConfirm();
+            document.getElementById('main').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function next1() {
+            if (!S.date) return toast('Selecciona una fecha', '📅');
+            if (!S.time) return toast('Selecciona un horario', '⏰');
+            goStep(2);
+        }
+
+        function next2() {
+            if (!S.tableId) return toast('Selecciona una mesa en el plano', '📍');
+            const t = S.tables.find(x => x.id === S.tableId);
+            if (S.guests > t.cap) return toast(`Mesa ${t.id} no cabe ${S.guests} personas`, '⚠️');
+            goStep(3);
+        }
+
+        /* ═══════════════════════════════
+           CONFIRM STEP
+        ═══════════════════════════════ */
+        function renderConfirm() {
+            const t = S.tables.find(x => x.id === S.tableId);
+            const foodHTML = selectedDishes.length ? selectedDishes.join(', ') : 'Sin selección';
+            
+            document.getElementById('confirmRows').innerHTML = [
+                ['Fecha', fmtDate(S.date)],
+                ['Hora', S.time + ' hrs'],
+                ['Personas', S.guests + ' persona' + (S.guests > 1 ? 's' : '')],
+                ['Mesa', `Mesa ${t.id}`],
+                ['Zona', ZONE_NAMES[t.zone]],
+                ['Vista', t.view],
+                ['Ocasión', S.occasion || 'Sin ocasión'],
+                ['Peticiones', document.getElementById('special').value || '—'],
+            ].map(([k, v]) => `<div class="conf-row"><span class="conf-key">${k}</span><span class="conf-val">${v}</span></div>`).join('');
+            
+            document.getElementById('selectedFood').innerHTML = foodHTML;
+        }
+
+        /* ═══════════════════════════════
+           CONFIRM RESERVATION
+        ═══════════════════════════════ */
+        function confirmResv() {
+            const name = document.getElementById('gName').value.trim();
+            const phone = document.getElementById('gPhone').value.trim();
+            const email = document.getElementById('gEmail').value.trim();
+            if (!name) return toast('Ingresa tu nombre', '👤');
+            if (!phone) return toast('Ingresa tu teléfono', '📱');
+            if (!email || !email.includes('@')) return toast('Email inválido', '📧');
+
+            const tIdx = S.tables.findIndex(x => x.id === S.tableId);
+            S.tables[tIdx].status = 'occupied';
+
+            const code = 'FGN-' + Date.now().toString().slice(-6);
+            const t = S.tables[tIdx];
+            const resv = {
+                code, name, phone, email,
+                date: S.date, time: S.time,
+                guests: S.guests, tableId: S.tableId,
+                tableName: `Mesa ${t.id}`,
+                zone: t.zone,
+                occasion: S.occasion,
+                special: document.getElementById('special').value,
+                dishes: selectedDishes,
+                createdAt: new Date().toISOString(),
+            };
+
+            const all = JSON.parse(localStorage.getItem('fogon_r') || '[]');
+            all.push(resv);
+            localStorage.setItem('fogon_r', JSON.stringify(all));
+
+            document.getElementById('resvCode').textContent = code;
+            document.getElementById('succDetails').innerHTML = [
+                ['📅', fmtDate(S.date)],
+                ['⏰', S.time],
+                ['👥', S.guests + 'p'],
+                ['🪑', 'Mesa ' + S.tableId],
+            ].map(([icon, val]) => `<div class="suc-detail"><div>${icon}</div><div class="suc-val">${val}</div></div>`).join('');
+
+            goStep(4);
+        }
+
+        /* ═══════════════════════════════
+           RESET
+        ═══════════════════════════════ */
+        function resetAll() {
+            S = {
+                step: 1, guests: 2,
+                date: new Date().toISOString().split('T')[0],
+                time: '', occasion: '', special: '',
+                tableId: null,
+                tables: JSON.parse(JSON.stringify(TABLES_ORIG)),
+            };
+            selectedDishes = [];
+            document.getElementById('resDate').value = S.date;
+            document.getElementById('gName').value = '';
+            document.getElementById('gPhone').value = '';
+            document.getElementById('gEmail').value = '';
+            document.getElementById('special').value = '';
+            document.querySelectorAll('.occ-btn').forEach(b => b.classList.remove('selected'));
+            renderSlots();
+            updGuests();
+            renderMap('tablesG', 'mapSVG', true);
+            goStep(1);
+        }
+
+        /* ═══════════════════════════════
+           ADMIN FUNCTIONS
+        ═══════════════════════════════ */
+        function getResvs() {
+            return JSON.parse(localStorage.getItem('fogon_r') || '[]');
+        }
+
+        function refreshAdmin() {
+            const all = getResvs();
+            const today = new Date().toISOString().split('T')[0];
+            const hoy = all.filter(r => r.date === today);
+            const occupied = [...new Set(all.map(r => r.tableId))];
+
+            document.getElementById('aTotal').textContent = all.length;
+            document.getElementById('aHoy').textContent = hoy.length;
+            document.getElementById('aPersonas').textContent = hoy.reduce((s, r) => s + r.guests, 0);
+            document.getElementById('aMesas').textContent = occupied.length;
+
+            renderAdminMap();
+            renderAdminMapSummary(occupied);
+            renderSchedule(hoy);
+            renderResvList(all);
+        }
+
+        function renderAdminMap() {
+            const g = document.getElementById('admTablesG');
+            if (!g) return;
+            const all = getResvs();
+            const occIds = new Set(all.map(r => r.tableId));
+
+            const adminTables = TABLES_ORIG.map(t => ({
+                ...t,
+                status: occIds.has(t.id) ? 'occupied' : t.status === 'unavailable' ? 'unavailable' : 'available'
+            }));
+
+            g.innerHTML = adminTables.map(t => {
+                const cls = t.status === 'available' ? 't-avail' : t.status === 'occupied' ? 't-occup' : 't-none';
+                return `
+                    <g class="t-circle ${cls}" style="cursor:default">
+                        ${chairs(t)}
+                        <circle class="t-bg" cx="${t.x}" cy="${t.y}" r="${t.r}"/>
+                        <text class="t-label" x="${t.x}" y="${t.y - 5}">${t.id}</text>
+                        <text class="t-cap" x="${t.x}" y="${t.y + 9}">${t.cap}p</text>
+                    </g>
+                `;
+            }).join('');
+        }
+
+        function renderAdminMapSummary(occupied) {
+            const el = document.getElementById('admMapSummary');
+            const avail = TABLES_ORIG.filter(t => t.status !== 'unavailable' && !occupied.includes(t.id)).length;
+            const occ = occupied.length;
+            const noDisp = TABLES_ORIG.filter(t => t.status === 'unavailable').length;
+            el.innerHTML = `
+                <div class="detail-row"><span class="detail-key">Disponibles</span><span class="detail-val" style="color:var(--green)">${avail}</span></div>
+                <div class="detail-row"><span class="detail-key">Ocupadas</span><span class="detail-val" style="color:var(--red)">${occ}</span></div>
+                <div class="detail-row"><span class="detail-key">No disponibles</span><span class="detail-val" style="color:var(--warm)">${noDisp}</span></div>
+                <div class="detail-row"><span class="detail-key">Total mesas</span><span class="detail-val">${TABLES_ORIG.length}</span></div>
+            `;
+        }
+
+        function renderSchedule(hoyResvs) {
+            const container = document.getElementById('scheduleGrid');
+            const zones = ['bar', 'salon', 'terrace'];
+            const zoneLabels = { bar: 'Bar', salon: 'Salón', terrace: 'Terraza' };
+            const times = ['12:00', '13:00', '14:00', '19:00', '20:00', '21:00', '22:00', '23:00'];
+
+            let html = `<div class="sched-grid" style="grid-template-columns:80px repeat(${times.length},1fr)">`;
+            html += `<div class="sched-header">Zona</div>`;
+            times.forEach(t => { html += `<div class="sched-header">${t}</div>`; });
+
+            zones.forEach(z => {
+                html += `<div class="sched-time-label">${zoneLabels[z]}</div>`;
+                times.forEach(t => {
+                    const resv = hoyResvs.find(r => r.zone === z && r.time === t);
+                    if (resv) {
+                        html += `<div class="sched-cell has-resv" title="${resv.name} · ${resv.guests}p">M${resv.tableId}</div>`;
+                    } else {
+                        html += `<div class="sched-cell">—</div>`;
+                    }
+                });
+            });
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function renderResvList(all) {
+            const today = new Date().toISOString().split('T')[0];
+            const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+
+            let filtered = all;
+            if (resvFilter === 'hoy') filtered = all.filter(r => r.date === today);
+            else if (resvFilter === 'manana') filtered = all.filter(r => r.date === tomorrow);
+            else if (resvFilter === 'cumple') filtered = all.filter(r => r.occasion === 'Cumpleaños');
+            else if (resvFilter === 'aniversario') filtered = all.filter(r => r.occasion === 'Aniversario');
+
+            filtered = filtered.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+            const el = document.getElementById('resvList');
+            
+            if (!filtered.length) {
+                el.innerHTML = `<div class="empty-msg">📭 No hay reservas para mostrar</div>`;
+                return;
+            }
+
+            el.innerHTML = filtered.map(r => {
+                const isHoy = r.date === today;
+                const badgeCls = isHoy ? 'badge-green' : 'badge-blue';
+                const badgeTxt = isHoy ? 'Hoy' : fmtDate(r.date);
+                const occBadge = r.occasion ? `<span class="badge badge-amber">${r.occasion}</span>` : '';
+                return `
+                    <div class="resv-card" id="rc-${r.code}">
+                        <div>
+                            <div class="resv-code-small">${r.code}</div>
+                            <div class="resv-name">${r.name}</div>
+                            <div class="resv-meta">
+                                📅 ${fmtDate(r.date)} · ⏰ ${r.time} · 👥 ${r.guests}p · 🪑 ${r.tableName} (${ZONE_NAMES[r.zone]})
+                                ${r.special ? `<br>📝 ${r.special}` : ''}
+                                ${r.dishes && r.dishes.length ? `<br>🍽️ ${r.dishes.join(', ')}` : ''}
+                            </div>
+                        </div>
+                        <div class="resv-right">
+                            <span class="badge ${badgeCls}">${badgeTxt}</span>
+                            ${occBadge}
+                            <div style="font-size:12px;color:var(--warm)">${r.phone}</div>
+                            <button class="del-btn" onclick="deleteResv('${r.code}')">🗑 Cancelar</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterResv(f, el) {
+            resvFilter = f;
+            document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            renderResvList(getResvs());
+        }
+
+        function deleteResv(code) {
+            if (!confirm('¿Cancelar esta reserva?')) return;
+            const all = getResvs().filter(r => r.code !== code);
+            localStorage.setItem('fogon_r', JSON.stringify(all));
+            refreshAdmin();
+            toast('Reserva cancelada', '🗑');
+        }
+
+        /* ═══════════════════════════════
+           MENU FUNCTIONS
+        ═══════════════════════════════ */
+        function addDish(name) {
+            selectedDishes.push(name);
+            toast(name + ' agregado al pedido', '🍽️');
+        }
+
+        /* ═══════════════════════════════
+           LOGIN ADMIN
+        ═══════════════════════════════ */
+        const ADMIN_USER = "admin";
+        const ADMIN_PASS = "fogon2026";
+
+        function openAdminLogin() {
+            document.getElementById('adminModal').style.display = 'flex';
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminModal').style.display = 'none';
+            document.getElementById('adminUser').value = '';
+            document.getElementById('adminPass').value = '';
+            document.getElementById('adminError').innerHTML = '';
+        }
+
+        function loginAdmin() {
+            const user = document.getElementById('adminUser').value.trim();
+            const pass = document.getElementById('adminPass').value.trim();
+
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                closeAdminLogin();
+                switchTab('adm');
+                toast('Acceso administrador correcto', '🔓');
+            } else {
+                document.getElementById('adminError').innerHTML = 'Usuario o contraseña incorrectos';
+            }
+        }
+
+        /* ═══════════════════════════════
+           UTILS
+        ═══════════════════════════════ */
+        function fmtDate(d) {
+            if (!d) return '';
+            const [y, m, day] = d.split('-');
+            const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            return `${parseInt(day)} ${months[+m - 1]} ${y}`;
+        }
+
+        let _toastT;
+        function toast(msg, icon = 'ℹ️') {
+            const el = document.getElementById('toast');
+            document.getElementById('tMsg').textContent = msg;
+            document.getElementById('tIcon').textContent = icon;
+            el.classList.add('show');
+            clearTimeout(_toastT);
+            _toastT = setTimeout(() => el.classList.remove('show'), 3200);
+        }
+    </script>
+</body>
+
+</html>
